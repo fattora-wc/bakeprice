@@ -188,7 +188,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);font-si
       togglePrices:'Change my pack prices', hidePrices:'Hide my pack prices',
       packPrice:'Pack price', packSize:'Pack size ({u})',
       perOne:'{c} for one', per100:'{c} for 100 {u}',
-      note:'The pack prices start as typical US supermarket prices. Put in what you actually paid and every number above follows. Nothing leaves this page.',
+      note:'The pack prices start as typical US supermarket prices. Put in what you actually paid and every number above follows. Nothing you type leaves this page; visits are counted without cookies.',
       hShort:'The short answer',
       pShort:'Price from your real cost, not from what the bakery down the road charges. Add the ingredients you actually bought, the packaging, your hours, and a share of gas and electricity. Then divide by how many you get, and add the margin you want.',
       steps:[
@@ -255,7 +255,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);font-si
       togglePrices:'غيّر أسعار العلب', hidePrices:'اقفل أسعار العلب',
       packPrice:'سعر العلبة', packSize:'حجم العلبة ({u})',
       perOne:'{c} للقطعة', per100:'{c} لكل ١٠٠ {u}',
-      note:'أسعار العلب في الأول تقريبية زي أسعار السوبر ماركت. حط اللي دفعته فعلاً وكل الأرقام بتتغير. مفيش أي حاجة بتطلع من الصفحة دي.',
+      note:'أسعار العلب في الأول تقريبية زي أسعار السوبر ماركت. حط اللي دفعته فعلاً وكل الأرقام بتتغير. مفيش أي حاجة بتكتبها بتطلع من الصفحة دي. الزيارات بتتعد من غير كوكيز.',
       hShort:'الرد المختصر',
       pShort:'احسب من تكلفتك الحقيقية، مش من سعر المخبز اللي في الشارع. اجمع المكوّنات اللي اشتريتها فعلاً، والتغليف، وساعات شغلك، ونصيب البوتاجاز والكهربا. بعدين اقسم على عدد القطع، وزوّد الهامش اللي عايزه.',
       steps:[
@@ -590,5 +590,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);font-si
   applyLang();
 })();
 </script>
+<!-- pageview count: one image request, no cookies, no identifiers -->
+<img src="https://bakeprice.goatcounter.com/count?p=/&amp;t=BakePrice" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true" referrerpolicy="origin">
 </body>
 </html>
