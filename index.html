@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BakePrice: what to charge for your baking</title>
+<meta name="description" content="Work out the cost of a batch of cakes or cupcakes from your own pack prices, your hours and your packaging, then set a price by margin. Free, works on a phone.">
+<style>
+:root{
+  --ink:#251f21; --ink2:#585254; --hair:#eae9ea; --sand:#f4efec;
+  --teal:#2f6f5e; --paper:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;line-height:1.55;}
+.wrap{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh;padding:20px 20px 64px}
+@media(min-width:768px){.wrap{padding:36px 44px 80px;border-radius:0}}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-bottom:14px;border-bottom:1px solid var(--hair)}
+.brand b{font-size:16px;letter-spacing:-.01em}
+.brand span{font-size:13px;color:var(--ink2)}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:22px 0 6px;font-weight:400;
+  font-family:Georgia,"Times New Roman",serif}
+@media(min-width:768px){h1{font-size:34px}}
+.fact{color:var(--teal);font-weight:600;font-size:13px;margin:0 0 18px}
+p{margin:0 0 14px}
+.lead{color:var(--ink);margin-bottom:22px}
+nav{display:flex;gap:22px;margin:0 0 30px;font-size:14px}
+nav a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+h2{font-size:20px;letter-spacing:-.01em;margin:34px 0 4px;font-weight:400;
+  font-family:Georgia,"Times New Roman",serif}
+h2:first-of-type{margin-top:8px}
+h3{font-size:15px;margin:26px 0 2px;font-weight:600}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 6px}
+label{display:block;font-size:13px;color:var(--ink2);margin:14px 0 5px}
+input[type=text],input[type=number],select{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+  border:1px solid #d9d5d2;border-radius:6px;padding:11px 12px;min-height:46px}
+input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.line{padding:16px 0;border-top:1px solid var(--hair)}
+.line:first-of-type{border-top:0;padding-top:0}
+.line-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.line-head b{font-size:15px}
+.cost{font-size:13px;color:var(--ink2);margin:6px 0 0}
+button{font:inherit;font-size:14px;cursor:pointer;border-radius:6px;min-height:44px;padding:0 14px;
+  background:#fff;border:1px solid #d9d5d2;color:var(--ink)}
+button.plain{border:0;background:none;padding:0 6px;min-height:44px;color:var(--teal);font-weight:600}
+button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.toggle{margin-top:12px}
+.slider{width:100%;margin:10px 0 0;accent-color:var(--teal);min-height:44px}
+.slider-val{font-size:15px;font-weight:600;float:right}
+dl{margin:18px 0 0;border-top:1px solid var(--hair)}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--hair)}
+dt{color:var(--ink2);font-size:14px}
+dd{margin:0;font-weight:600;color:var(--teal);text-align:right}
+dd.ink{color:var(--ink)}
+.quote{white-space:pre-wrap;background:var(--sand);border-radius:8px;padding:16px;margin:12px 0 14px;font-size:14px}
+.fine{font-size:13px;color:var(--ink2)}
+ol{padding-left:20px;margin:12px 0 18px}
+ol li{margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{text-align:left;padding:10px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-size:13px;color:var(--ink2);font-weight:400}
+td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.note{border-left:2px solid #d9d5d2;padding:2px 0 2px 14px;margin:18px 0;font-size:14px;color:var(--ink2)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);font-size:13px;color:var(--ink2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand"><b>BakePrice</b><span>Costing and pricing for home bakers</span></div>
+
+  <h1>What to charge for your baking</h1>
+  <p class="fact">Free, works on a phone</p>
+  <p class="lead">Put in your pack prices, your recipe and your hours, and get a cost for one item and a price you can defend. For home bakers selling cakes, cupcakes and trays.</p>
+
+  <nav><a href="#calculator">Calculator</a><a href="#how">How to price it</a></nav>
+
+  <section id="calculator">
+    <h2>The batch</h2>
+    <label for="batch">What you are pricing</label>
+    <input id="batch" type="text" autocomplete="off">
+    <label for="items">How many you get from this batch</label>
+    <input id="items" type="text" inputmode="decimal" autocomplete="off">
+
+    <h2>What goes in</h2>
+    <div id="lines"></div>
+    <div class="acts"><button type="button" id="addLine">Add an ingredient</button></div>
+
+    <h2>Time, packaging and overhead</h2>
+    <label for="hours">Hours of your work</label>
+    <input id="hours" type="text" inputmode="decimal" autocomplete="off">
+    <label for="rate">What an hour of your time is worth</label>
+    <input id="rate" type="text" inputmode="decimal" autocomplete="off">
+    <label for="pack">Packaging per item, box or bag and sticker</label>
+    <input id="pack" type="text" inputmode="decimal" autocomplete="off">
+    <label for="overhead">Overhead, percent of ingredients plus time</label>
+    <input id="overhead" type="text" inputmode="decimal" autocomplete="off">
+    <label for="waste">Waste and trim, percent of ingredients</label>
+    <input id="waste" type="text" inputmode="decimal" autocomplete="off">
+
+    <h2>Your price</h2>
+    <label for="margin">Margin you want on the price <span class="slider-val" id="marginOut">45%</span></label>
+    <input class="slider" id="margin" type="range" min="10" max="80" step="1">
+    <dl id="headline"></dl>
+    <dl id="breakdown"></dl>
+
+    <h2>Send it to the customer</h2>
+    <p>This is the message to copy. Change the wording before you send it.</p>
+    <div class="quote" id="quote"></div>
+    <div class="acts"><button type="button" id="copy">Copy the quote</button></div>
+
+    <h2>Your saved prices</h2>
+    <div class="acts" style="margin-top:0"><button type="button" id="save">Save this price</button></div>
+    <div id="saved"></div>
+    <p class="fine" id="savedNote">Saved prices stay in this browser on this device.</p>
+
+    <h2>What you paid</h2>
+    <p>These are the prices the calculator uses. Put in the pack you actually bought, and the cost of everything above changes with it.</p>
+    <div class="acts" style="margin-top:0"><button type="button" id="togglePrices" class="toggle">Change my pack prices</button></div>
+    <div id="prices" hidden></div>
+
+    <p class="note">The pack prices start as typical US supermarket prices. Put in what you actually paid and every number above follows. Nothing leaves this page.</p>
+  </section>
+
+  <section id="how">
+    <h2>The short answer</h2>
+    <p>Price from your real cost, not from what the bakery down the road charges. Add the ingredients you actually bought, the packaging, your hours, and a share of gas and electricity. Then divide by how many you get, and add the margin you want.</p>
+    <ol>
+      <li>Write down what each pack cost and how much is in it, so you have a cost per gram.</li>
+      <li>Cost the batch from your recipe, then add five to ten percent for waste and trim.</li>
+      <li>Pay yourself an hourly rate. Free labour is why most home bakers think they are making money when they are not.</li>
+      <li>Add packaging for each item, then overhead for gas, electricity and delivery runs.</li>
+      <li>Divide the total by the number of items. That is your cost to make one.</li>
+      <li>Set the price by margin, not markup. At 45 percent margin a $2.00 cost sells at $3.64.</li>
+    </ol>
+
+    <h2>Questions this page answers</h2>
+    <h3>How much should I charge for a cake, or for a dozen cupcakes?</h3>
+    <p class="sub">Start from your cost for one item</p>
+    <p>The calculator above takes your batch, your pack prices, your hours and your packaging, and gives you a cost for one item and a price at the margin you choose. Nothing is assumed about your market, so check the number against what local customers already pay before you send it.</p>
+
+    <h3>Why a cake cost calculator beats a spreadsheet</h3>
+    <p class="sub">It keeps your pack prices</p>
+    <p>A spreadsheet starts empty every time. Here your ingredient prices stay saved in the browser, so the next quote takes a minute instead of an evening.</p>
+
+    <h3>Cupcake pricing, and pricing a cake by the slice</h3>
+    <p class="sub">Price per item, or per slice</p>
+    <p>Put the number of cupcakes, or the number of slices you cut a cake into, in the batch size. The price for one item is the price for one slice.</p>
+
+    <h3>What margin should a home baker use</h3>
+    <p class="sub">Forty to fifty percent is the usual range</p>
+    <p>Below thirty percent, one bad week wipes out the profit. Above sixty percent you need a reason a customer can see, such as a design nobody else nearby makes.</p>
+
+    <h2>Free and Pro</h2>
+    <p>Everything on this page works now, with nothing to pay and no account. The plan is to keep the calculator free and charge for the parts that save a business time.</p>
+    <table>
+      <tr><th>Plan</th><th>What you get</th><th>Price</th></tr>
+      <tr><td>Free</td><td>The calculator, your own pack prices, one quote at a time</td><td>No charge</td></tr>
+      <tr><td>Pro, planned</td><td>Unlimited saved products, a quote to print or send as a PDF, a customer list</td><td>$6 a month</td></tr>
+    </table>
+    <p class="note">There is no paywall on this page and no card is asked for. Pro is being built and will be announced before anything is charged.</p>
+  </section>
+
+  <footer>BakePrice. Nothing you type is sent anywhere.</footer>
+</div>
+
+<script>
+(function(){
+  var LIB=[
+    {id:'flour',name:'All-purpose flour',unit:'g',price:3.5,size:2000},
+    {id:'sugar',name:'Granulated sugar',unit:'g',price:2.8,size:2000},
+    {id:'butter',name:'Unsalted butter',unit:'g',price:4.99,size:454},
+    {id:'eggs',name:'Eggs',unit:'each',price:3.99,size:12},
+    {id:'milk',name:'Whole milk',unit:'ml',price:1.2,size:1000},
+    {id:'vanilla',name:'Vanilla extract',unit:'ml',price:6.99,size:118},
+    {id:'bakingpowder',name:'Baking powder',unit:'g',price:1.5,size:100},
+    {id:'cocoa',name:'Cocoa powder',unit:'g',price:4.5,size:200},
+    {id:'icing',name:'Powdered sugar',unit:'g',price:3.2,size:1000},
+    {id:'cream',name:'Heavy cream',unit:'ml',price:4.2,size:500}
+  ];
+  var KEY='bakeprice.v1';
+  var START={
+    recipeName:'Vanilla cupcakes, box of 12', items:'12',
+    lines:[{id:'l1',ing:'flour',qty:'250'},{id:'l2',ing:'sugar',qty:'200'},
+           {id:'l3',ing:'butter',qty:'227'},{id:'l4',ing:'eggs',qty:'3'},
+           {id:'l5',ing:'milk',qty:'180'},{id:'l6',ing:'vanilla',qty:'5'},
+           {id:'l7',ing:'bakingpowder',qty:'8'}],
+    hours:'1.5', rate:'8', packaging:'0.25', overhead:'8', waste:'5', margin:45,
+    prices:{}, saved:[]
+  };
+  var state=load();
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(!raw) return JSON.parse(JSON.stringify(START));
+      var s=JSON.parse(raw);
+      if(!s || !Array.isArray(s.lines)) return JSON.parse(JSON.stringify(START));
+      return Object.assign(JSON.parse(JSON.stringify(START)), s);
+    }catch(e){ return JSON.parse(JSON.stringify(START)); }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+    catch(e){ return false; }
+  }
+  function num(v){ var n=parseFloat(String(v).replace(',','.')); return isFinite(n)&&n>=0?n:0; }
+  function money(n){ return '$'+(Math.round(n*100)/100).toFixed(2); }
+  function find(id){ for(var i=0;i<LIB.length;i++) if(LIB[i].id===id) return LIB[i]; return LIB[0]; }
+  function unit(u){ return u==='each'?'each':u; }
+  function pack(ing){
+    var c=state.prices[ing.id]||{};
+    return {price:(c.price!==undefined&&c.price!=='')?num(c.price):ing.price,
+            size:(c.size!==undefined&&c.size!=='')?num(c.size):ing.size};
+  }
+  function unitCost(ing){ var p=pack(ing); return p.size>0?p.price/p.size:0; }
+  function totals(){
+    var items=Math.max(1,num(state.items));
+    var raw=0;
+    state.lines.forEach(function(l){ raw+=num(l.qty)*unitCost(find(l.ing)); });
+    var waste=raw*(num(state.waste)/100), ingredients=raw+waste;
+    var labour=num(state.hours)*num(state.rate);
+    var overhead=(ingredients+labour)*(num(state.overhead)/100);
+    var packaging=num(state.packaging)*items;
+    var total=ingredients+labour+overhead+packaging;
+    var costEach=total/items;
+    var priceEach=state.margin>=100?costEach:costEach/(1-state.margin/100);
+    return {waste:waste,ingredients:ingredients,labour:labour,overhead:overhead,
+            packaging:packaging,total:total,items:items,costEach:costEach,
+            priceEach:priceEach,orderTotal:priceEach*items,profit:priceEach*items-total};
+  }
+  function el(tag,attrs,text){
+    var n=document.createElement(tag);
+    if(attrs) for(var k in attrs) n.setAttribute(k,attrs[k]);
+    if(text!==undefined) n.textContent=text;
+    return n;
+  }
+
+  var $=function(id){return document.getElementById(id);};
+
+  function renderLines(){
+    var box=$('lines'); box.innerHTML='';
+    state.lines.forEach(function(line){
+      var ing=find(line.ing);
+      var wrap=el('div',{class:'line'});
+      var head=el('div',{class:'line-head'});
+      var name=el('b',{},ing.name);
+      var pick=el('select',{'aria-label':'Ingredient'});
+      LIB.forEach(function(i){
+        var o=el('option',{value:i.id},i.name);
+        if(i.id===line.ing) o.selected=true;
+        pick.appendChild(o);
+      });
+      pick.style.display='none';
+      var btn=el('button',{type:'button',class:'plain'},'Change');
+      head.appendChild(name); head.appendChild(btn); head.appendChild(pick);
+      wrap.appendChild(head);
+
+      var lab=el('label',{},'Amount ('+unit(ing.unit)+')');
+      var inp=el('input',{type:'text',inputmode:'decimal',autocomplete:'off'});
+      inp.value=line.qty;
+      inp.addEventListener('input',function(){ line.qty=inp.value; save(); renderResults(); });
+      wrap.appendChild(lab); wrap.appendChild(inp);
+
+      var c=el('p',{class:'cost'},money(num(line.qty)*unitCost(ing))+' of '+ing.name.toLowerCase());
+      wrap.appendChild(c);
+
+      var rm=el('div',{class:'acts'});
+      rm.style.display='none';
+      var rmBtn=el('button',{type:'button',class:'plain'},'Remove this ingredient');
+      rmBtn.addEventListener('click',function(){
+        state.lines=state.lines.filter(function(l){return l.id!==line.id;});
+        save(); renderLines(); renderResults();
+      });
+      rm.appendChild(rmBtn); wrap.appendChild(rm);
+
+      btn.addEventListener('click',function(){
+        var open=pick.style.display==='none';
+        pick.style.display=open?'block':'none';
+        rm.style.display=open?'flex':'none';
+        btn.textContent=open?'Done':'Change';
+      });
+      pick.addEventListener('change',function(){
+        line.ing=pick.value; save(); renderLines(); renderResults();
+      });
+      box.appendChild(wrap);
+    });
+  }
+
+  function renderPrices(){
+    var box=$('prices'); box.innerHTML='';
+    LIB.forEach(function(ing){
+      var c=state.prices[ing.id]||{price:String(ing.price),size:String(ing.size)};
+      var wrap=el('div',{class:'line'});
+      wrap.appendChild(el('div',{class:'line-head'},ing.name));
+      var l1=el('label',{},'Pack price');
+      var i1=el('input',{type:'text',inputmode:'decimal',autocomplete:'off'});
+      i1.value=c.price;
+      var l2=el('label',{},'Pack size ('+unit(ing.unit)+')');
+      var i2=el('input',{type:'text',inputmode:'decimal',autocomplete:'off'});
+      i2.value=c.size;
+      var cap=el('p',{class:'cost'},'');
+      function refresh(){
+        cap.textContent=ing.unit==='each' ? money(unitCost(ing))+' for one'
+                                          : money(unitCost(ing)*100)+' for 100 '+ing.unit;
+        renderResults(); renderLines();
+      }
+      i1.addEventListener('input',function(){
+        state.prices[ing.id]={price:i1.value,size:i2.value};
+        save(); refresh();
+      });
+      i2.addEventListener('input',function(){
+        state.prices[ing.id]={price:i1.value,size:i2.value};
+        save(); refresh();
+      });
+      wrap.appendChild(l1); wrap.appendChild(i1); wrap.appendChild(l2); wrap.appendChild(i2); wrap.appendChild(cap);
+      box.appendChild(wrap);
+      cap.textContent=ing.unit==='each' ? money(unitCost(ing))+' for one'
+                                        : money(unitCost(ing)*100)+' for 100 '+ing.unit;
+    });
+  }
+
+  function renderResults(){
+    var t=totals();
+    $('marginOut').textContent=state.margin+'%';
+    var head=$('headline'); head.innerHTML='';
+    [['Cost each',money(t.costEach)],['Price each',money(t.priceEach)],
+     ['Batch total',money(t.orderTotal)],['Batch profit',money(t.profit)]].forEach(function(r){
+      var d=el('div'); d.appendChild(el('dt',{},r[0])); d.appendChild(el('dd',{},r[1])); head.appendChild(d);
+    });
+    var br=$('breakdown'); br.innerHTML='';
+    [['Ingredients','includes '+money(t.waste)+' for waste',money(t.ingredients)],
+     ['Your time',num(state.hours)+' hours',money(t.labour)],
+     ['Overhead',num(state.overhead)+'% of ingredients and time',money(t.overhead)],
+     ['Packaging',money(num(state.packaging))+' for each of '+t.items,money(t.packaging)],
+     ['Total cost of the batch','',money(t.total)]].forEach(function(r){
+      var d=el('div'); d.appendChild(el('dt',{},r[0]+(r[1]?' ('+r[1]+')':''))); d.appendChild(el('dd',{class:'ink'},r[2])); br.appendChild(d);
+    });
+    $('quote').textContent=quoteText(t);
+    renderSaved(t);
+  }
+
+  function quoteText(t){
+    return (state.recipeName||'Your order')+': '+t.items+' at '+money(t.priceEach)+' each.\n'+
+           'Total '+money(t.orderTotal)+'.\n\n'+
+           'Costed with BakePrice: ingredients, packaging, my time and overhead.';
+  }
+
+  function renderSaved(t){
+    var box=$('saved'); box.innerHTML='';
+    if(!state.saved.length){ $('savedNote').textContent='Nothing saved yet. Save a price and you can compare it with the next one you work out.'; return; }
+    $('savedNote').textContent='Saved prices stay in this browser on this device.';
+    var dl=el('dl');
+    state.saved.forEach(function(s){
+      var d=el('div');
+      d.appendChild(el('dt',{},s.name+' — '+s.items+' at '+money(s.price)+' each, cost '+money(s.cost)));
+      d.appendChild(el('dd',{},money(s.total)));
+      dl.appendChild(d);
+    });
+    box.appendChild(dl);
+    var acts=el('div',{class:'acts'});
+    var clr=el('button',{type:'button',class:'plain'},'Clear the saved list');
+    clr.addEventListener('click',function(){ state.saved=[]; save(); renderSaved(totals()); });
+    acts.appendChild(clr); box.appendChild(acts);
+  }
+
+  // wiring
+  ['batch','items','hours','rate','pack','overhead','waste'].forEach(function(k){
+    var id=k==='batch'?'batch':k;
+    var node=$(id);
+    var key=k==='batch'?'recipeName':(k==='pack'?'packaging':k);
+    node.value=state[key];
+    node.addEventListener('input',function(){ state[key]=node.value; save(); renderResults(); });
+  });
+  $('margin').value=state.margin;
+  $('margin').addEventListener('input',function(){ state.margin=parseInt($('margin').value,10)||45; save(); renderResults(); });
+  $('addLine').addEventListener('click',function(){
+    state.lines.push({id:'l'+Date.now(),ing:'flour',qty:'100'}); save(); renderLines(); renderResults();
+  });
+  $('copy').addEventListener('click',function(){
+    var btn=$('copy');
+    var text=$('quote').textContent;
+    function done(ok){ btn.textContent=ok?'Copied':'Select the text above and copy it'; setTimeout(function(){ btn.textContent='Copy the quote'; },2200); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});
+    } else { done(false); }
+  });
+  $('save').addEventListener('click',function(){
+    var t=totals();
+    state.saved.unshift({name:state.recipeName||'Untitled batch',items:t.items,cost:t.costEach,price:t.priceEach,total:t.orderTotal});
+    state.saved=state.saved.slice(0,12); save(); renderSaved(t);
+  });
+  $('togglePrices').addEventListener('click',function(){
+    var box=$('prices');
+    if(box.hidden){ box.hidden=false; $('togglePrices').textContent='Hide my pack prices'; }
+    else { box.hidden=true; $('togglePrices').textContent='Change my pack prices'; }
+  });
+
+  renderLines(); renderPrices(); renderResults();
+})();
+</script>
+</body>
+</html>
